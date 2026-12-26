@@ -1,0 +1,5 @@
+{
+  "appId": "com.servhub.app",
+  "appName": "ServHub",
+  "webDir": "frontend/dist"
+}
