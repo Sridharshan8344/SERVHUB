@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: servhub_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: servhub
+      POSTGRES_PASSWORD: servhub123
+      POSTGRES_DB: servhub
+    ports:
+      - "5432:5432"
+    volumes:
+      - servhub_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U servhub -d servhub"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  servhub_pgdata:
+    driver: local
